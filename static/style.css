@@ -35,3 +35,24 @@ pre{white-space:pre-wrap;background:#f9fafb;border:1px solid var(--border);paddi
 .thumb img{width:100%;height:92px;object-fit:cover;border-radius:8px;background:#e5e7eb}
 .thumb span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:900px){.grid.two,.row{grid-template-columns:1fr}main{padding:12px}table{font-size:13px}.thumb-grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;gap:12px;flex-direction:column}.table-actions{align-items:flex-start;flex-direction:column}}
+
+/* Categorie WordPress (v2.5.5) */
+.cat-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.cat-head h3{margin:0}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:10px}
+.cat-group{--cat-color:#64748b;border:1px solid var(--border);border-top:4px solid var(--cat-color);border-radius:12px;padding:10px 12px 12px;margin:0;background:#fafafa;min-width:0}
+.cat-group legend{font-weight:700;padding:0 6px;display:flex;align-items:center;gap:6px}
+.cat-group-count{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:var(--cat-color);color:#fff;font-size:12px;text-align:center}
+.cat-group-count:empty{display:none}
+.cat-pills{display:flex;flex-wrap:wrap;gap:8px}
+.cat-pill{position:relative;cursor:pointer;user-select:none;display:inline-block;margin:0;width:auto}
+.cat-pill input{position:absolute;opacity:0;width:1px;height:1px}
+.cat-pill span{display:inline-block;padding:8px 13px;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#374151;font-size:14px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.cat-pill:hover span{border-color:var(--cat-color)}
+.cat-pill input:checked + span{background:var(--cat-color);border-color:var(--cat-color);color:#fff}
+.cat-pill input:checked + span::before{content:'✓ '}
+.cat-pill input:focus-visible + span{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+.cat-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;padding:12px 14px;border:1px dashed var(--border);border-radius:12px;background:#fff;color:var(--muted)}
+.cat-summary strong{color:var(--dark)}
+.cat-summary.has-selection{border-style:solid;border-color:var(--primary);background:#eff6ff;color:#1e3a8a}
+@media(max-width:600px){.cat-grid{grid-template-columns:1fr}.cat-pill span{padding:10px 14px;font-size:15px}}
+.cat-card .muted{color:var(--muted)}

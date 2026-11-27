@@ -294,7 +294,7 @@ def generate_route_with_quality(index):
     finally: cp.base.generate_article = original_generator
 
 app.view_functions['generate_route'] = generate_route_with_quality
-RUNTIME_APP_VERSION = '2.5.4'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
+RUNTIME_APP_VERSION = '2.5.5'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
 
 @app.context_processor
 def inject_quality_patch_version(): return {'app_version': RUNTIME_APP_VERSION}
@@ -333,4 +333,9 @@ cp.CHANGELOG.insert(0, {'version':'2.5.4','date':'27 novembre 2026','changes':[
     'Val Gandino ora viene inviata correttamente a Postie (prima veniva scartata).',
     'Elenco categorie unico: le caselle dell’anteprima sono generate dalla stessa tabella usata per Postie.',
     'Invio bloccato con avviso se una categoria selezionata non è riconosciuta.',
+]})
+cp.CHANGELOG.insert(0, {'version':'2.5.5','date':'27 novembre 2026','changes':[
+    'Categorie a pillola, più grandi e comode da toccare anche dal telefono.',
+    'Un riquadro colorato per ogni provincia con il numero di categorie scelte.',
+    'Riepilogo delle categorie selezionate accanto al pulsante di invio e pulsante “Deseleziona tutte”.',
 ]})

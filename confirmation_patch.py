@@ -100,12 +100,12 @@ UPLOAD_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp'}
 # Le caselle dell'anteprima vengono generate da qui: per aggiungere o
 # correggere una categoria basta modificare questo elenco.
 CATEGORY_GROUPS = [
-    {'title': '🌍 Nazionali', 'column': 1, 'items': [
+    {'title': '🌍 Nazionali', 'column': 1, 'color': '#64748b', 'items': [
         ('nazionali-ed-internazionali', 'Nazionali ed Internazionali'),
         ('notizie-nazionali', 'Notizie Nazionali'),
         ('notizie-internazionali', 'Notizie Internazionali'),
     ]},
-    {'title': '🟢 Bergamo', 'column': 1, 'items': [
+    {'title': '🟢 Bergamo', 'column': 1, 'color': '#16a34a', 'items': [
         ('provincia-di-bergamo', 'Provincia di Bergamo'),
         ('bergamo-ed-hinterland', 'Bergamo ed hinterland'),
         ('valseriana', 'Valle Seriana'),
@@ -114,14 +114,14 @@ CATEGORY_GROUPS = [
         ('valleimagna', 'Valle Imagna'),
         ('valcavallina', 'Valle Cavallina'),
     ]},
-    {'title': '🟣 Sondrio', 'column': 1, 'items': [
+    {'title': '🟣 Sondrio', 'column': 1, 'color': '#9333ea', 'items': [
         ('provincia-di-sondrio', 'Provincia di Sondrio'),
         ('valtellina', 'Valtellina'),
         ('alta-valtellina', 'Alta Valtellina'),
         ('media-valtellina', 'Media Valtellina'),
         ('sondrio-ed-hinterland', 'Sondrio ed Hinterland'),
     ]},
-    {'title': '🔵 Brescia', 'column': 2, 'items': [
+    {'title': '🔵 Brescia', 'column': 2, 'color': '#2563eb', 'items': [
         ('provincia-di-brescia', 'Provincia di Brescia'),
         ('brescia-ed-hinterland', 'Brescia ed hinterland'),
         ('vallecamonica', 'Valle Camonica'),
@@ -129,7 +129,7 @@ CATEGORY_GROUPS = [
         ('franciacorta-notizie', 'Franciacorta'),
         ('valle-trompia', 'Valle Trompia'),
     ]},
-    {'title': '🟡 Tematiche', 'column': 2, 'items': [
+    {'title': '🟡 Tematiche', 'column': 2, 'color': '#ca8a04', 'items': [
         ('salute', 'Salute'),
         ('tecnologia', 'Tecnologia'),
         ('wine', 'Wine'),

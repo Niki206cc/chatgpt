@@ -135,20 +135,23 @@
   </section>
   {% endif %}
 
-  <section class="card">
-    <h3>Categorie WordPress</h3>
-    <p>Puoi selezionare una o più categorie. Se non selezioni nulla verrà usata la categoria predefinita configurata in Postie.</p>
+  <section class="card cat-card">
+    <div class="cat-head">
+      <h3>Categorie WordPress</h3>
+      <button type="button" class="btn light small" id="cat-clear-btn">Deseleziona tutte</button>
+    </div>
+    <p class="muted">Puoi selezionare una o più categorie. Se non selezioni nulla verrà usata la categoria predefinita configurata in Postie.</p>
 
-    <div class="grid two">
-      {% for column in [1, 2] %}
-      <div>
-        {% for group in category_groups if group.column == column %}
-        <h3>{{ group.title }}</h3>
-        {% for slug, name in group['items'] %}
-        <label class="check"><input type="checkbox" name="categories" value="{{ slug }}"> {{ name }}</label>
-        {% endfor %}
-        {% endfor %}
-      </div>
+    <div class="cat-grid">
+      {% for group in category_groups %}
+      <fieldset class="cat-group" style="--cat-color: {{ group.color }}">
+        <legend>{{ group.title }} <span class="cat-group-count" data-count-for="{{ loop.index }}"></span></legend>
+        <div class="cat-pills" data-group="{{ loop.index }}">
+          {% for slug, name in group['items'] %}
+          <label class="cat-pill"><input type="checkbox" name="categories" value="{{ slug }}" data-name="{{ name }}"><span>{{ name }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
       {% endfor %}
     </div>
   </section>
@@ -169,11 +172,37 @@
     Dopo l’invio cancella automaticamente la mail originale
   </label>
 
+  <div class="cat-summary" id="cat-summary">
+    <strong>Categorie selezionate: <span id="cat-total">0</span></strong>
+    <span class="cat-summary-list" id="cat-summary-list">nessuna · verrà usata la categoria predefinita di Postie</span>
+  </div>
+
   <button class="btn primary" type="submit">Invia questa mail</button>
 </form>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  // Categorie: contatore, riepilogo e "deseleziona tutte"
+  const catBoxes = document.querySelectorAll('.cat-pill input[name="categories"]');
+  const catTotal = document.getElementById('cat-total');
+  const catList = document.getElementById('cat-summary-list');
+  const catSummary = document.getElementById('cat-summary');
+  const catClear = document.getElementById('cat-clear-btn');
+  function syncCategories() {
+    const selected = Array.from(catBoxes).filter(function (b) { return b.checked; });
+    if (catTotal) catTotal.textContent = selected.length;
+    if (catList) catList.textContent = selected.length ? selected.map(function (b) { return b.dataset.name; }).join(' · ') : 'nessuna · verrà usata la categoria predefinita di Postie';
+    if (catSummary) catSummary.classList.toggle('has-selection', selected.length > 0);
+    document.querySelectorAll('.cat-pills').forEach(function (group) {
+      const n = group.querySelectorAll('input:checked').length;
+      const badge = document.querySelector('[data-count-for="' + group.dataset.group + '"]');
+      if (badge) badge.textContent = n ? n : '';
+    });
+  }
+  catBoxes.forEach(function (b) { b.addEventListener('change', syncCategories); });
+  if (catClear) catClear.addEventListener('click', function () { catBoxes.forEach(function (b) { b.checked = false; }); syncCategories(); });
+  syncCategories();
+
   const checkbox = document.getElementById('ai-image-credit');
   const article = document.getElementById('html-article');
   const copyButton = document.getElementById('copy-prompt-btn');
