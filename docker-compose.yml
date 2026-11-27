@@ -2,6 +2,9 @@ services:
   automazione-articoli:
     build: .
     container_name: automazione-articoli
+    # limite di memoria: se lo supera il container si riavvia invece di saturare lo swap del Raspberry
+    mem_limit: 512m
+    memswap_limit: 640m   # RAM + swap massimi
     restart: unless-stopped
     ports:
       - "8088:8080"
