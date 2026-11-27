@@ -294,7 +294,7 @@ def generate_route_with_quality(index):
     finally: cp.base.generate_article = original_generator
 
 app.view_functions['generate_route'] = generate_route_with_quality
-RUNTIME_APP_VERSION = '2.5.5'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
+RUNTIME_APP_VERSION = '2.6.0'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
 
 @app.context_processor
 def inject_quality_patch_version(): return {'app_version': RUNTIME_APP_VERSION}
@@ -338,4 +338,11 @@ cp.CHANGELOG.insert(0, {'version':'2.5.5','date':'27 novembre 2026','changes':[
     'Categorie a pillola, più grandi e comode da toccare anche dal telefono.',
     'Un riquadro colorato per ogni provincia con il numero di categorie scelte.',
     'Riepilogo delle categorie selezionate accanto al pulsante di invio e pulsante “Deseleziona tutte”.',
+]})
+cp.CHANGELOG.insert(0, {'version':'2.6.0','date':'27 novembre 2026','changes':[
+    'Nuova grafica responsive pensata per il telefono: barra in alto compatta, pulsanti e campi più grandi da toccare.',
+    'Elenco mail a schede sul telefono, con ordinamento a pillole e oggetto cliccabile per aprire la mail.',
+    'Anteprima articolo: barra fissa in basso con pulsante “Invia mail” e riepilogo categorie sempre visibile.',
+    'Pagina mail: pulsanti di generazione a tutta larghezza, testo manuale richiudibile, pannello Ollama adattato allo schermo.',
+    'Campi a 16px per evitare lo zoom automatico su iPhone; si può aggiungere alla schermata Home come app.',
 ]})

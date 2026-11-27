@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% block main_class %}has-actionbar{% endblock %}
 {% block content %}
-<form class="card" method="post" action="{{ url_for('send_preview_route', index=index) }}" enctype="multipart/form-data">
+<form class="card" id="send-form" method="post" action="{{ url_for('send_preview_route', index=index) }}" enctype="multipart/form-data">
   <h2>Anteprima articolo</h2>
   <label>Titolo / oggetto email
     <input name="article_title" value="{{ article_title }}">
@@ -176,9 +177,14 @@
     <strong>Categorie selezionate: <span id="cat-total">0</span></strong>
     <span class="cat-summary-list" id="cat-summary-list">nessuna · verrà usata la categoria predefinita di Postie</span>
   </div>
-
-  <button class="btn primary" type="submit">Invia questa mail</button>
 </form>
+
+<div class="actionbar">
+  <div class="actionbar-inner">
+    <div class="info" id="actionbar-info"><strong>Categorie: <span id="actionbar-count">0</span></strong> · <span id="actionbar-list">predefinita di Postie</span></div>
+    <button class="btn primary" type="submit" form="send-form" id="send-btn">📨 Invia mail</button>
+  </div>
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -193,6 +199,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (catTotal) catTotal.textContent = selected.length;
     if (catList) catList.textContent = selected.length ? selected.map(function (b) { return b.dataset.name; }).join(' · ') : 'nessuna · verrà usata la categoria predefinita di Postie';
     if (catSummary) catSummary.classList.toggle('has-selection', selected.length > 0);
+    const abCount = document.getElementById('actionbar-count');
+    const abList = document.getElementById('actionbar-list');
+    if (abCount) abCount.textContent = selected.length;
+    if (abList) abList.textContent = selected.length ? selected.map(function (b) { return b.dataset.name; }).join(', ') : 'predefinita di Postie';
     document.querySelectorAll('.cat-pills').forEach(function (group) {
       const n = group.querySelectorAll('input:checked').length;
       const badge = document.querySelector('[data-count-for="' + group.dataset.group + '"]');
@@ -200,6 +210,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   catBoxes.forEach(function (b) { b.addEventListener('change', syncCategories); });
+  const sendForm = document.getElementById('send-form');
+  const sendBtn = document.getElementById('send-btn');
+  if (sendForm && sendBtn) sendForm.addEventListener('submit', function () {
+    setTimeout(function () { sendBtn.disabled = true; sendBtn.textContent = '⏳ Invio in corso...'; }, 0);
+  });
   if (catClear) catClear.addEventListener('click', function () { catBoxes.forEach(function (b) { b.checked = false; }); syncCategories(); });
   syncCategories();
 

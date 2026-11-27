@@ -25,15 +25,18 @@ document.addEventListener('DOMContentLoaded', function () {
   const table = document.getElementById('mails-table');
   if (!table) return;
   const tbody = table.querySelector('tbody');
-  const sortButtons = Array.from(table.querySelectorAll('.sort-btn'));
+  // pulsanti di ordinamento: intestazione tabella (PC) e barra a pillole (telefono)
+  const sortButtons = Array.from(document.querySelectorAll('.sort-btn[data-sort]'));
   const sortState = {};
   sortButtons.forEach(function (button) {
     button.addEventListener('click', function () {
       const key = button.dataset.sort;
       const direction = sortState[key] === 'asc' ? 'desc' : 'asc';
       sortState[key] = direction;
-      sortButtons.forEach(function (btn) { btn.classList.remove('active', 'asc', 'desc'); });
-      button.classList.add('active', direction);
+      sortButtons.forEach(function (btn) {
+        btn.classList.remove('active', 'asc', 'desc');
+        if (btn.dataset.sort === key) btn.classList.add('active', direction);
+      });
       const rows = Array.from(tbody.querySelectorAll('tr')).filter(function (row) { return row.dataset && Object.prototype.hasOwnProperty.call(row.dataset, key); });
       rows.sort(function (a, b) {
         let av = a.dataset[key] || ''; let bv = b.dataset[key] || '';
