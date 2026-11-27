@@ -94,31 +94,54 @@ DEFAULT_IMAGE_FILENAME = 'immagine-default-montagne-e-paesi.png'
 MIN_EDITORIAL_IMAGE_BYTES = 50 * 1024
 UPLOAD_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp'}
 
-CATEGORY_NAMES = {
-    'nazionali-ed-internazionali': 'Nazionali ed Internazionali',
-    'notizie-nazionali': 'Notizie Nazionali',
-    'notizie-internazionali': 'Notizie Internazionali',
-    'provincia-di-bergamo': 'Provincia di Bergamo',
-    'bergamo-ed-hinterland': 'Bergamo ed Hinterland',
-    'valseriana': 'Val Seriana',
-    'valbrembana': 'Val Brembana',
-    'valleimagna': 'Valle Imagna',
-    'vallecavallina': 'Valle Cavallina',
-    'provincia-di-brescia': 'Provincia di Brescia',
-    'brescia-ed-hinterland': 'Brescia ed Hinterland',
-    'vallecamonica': 'Valle Camonica',
-    'sebino': 'Sebino',
-    'franciacorta-notizie': 'Franciacorta Notizie',
-    'valle-trompia': 'Valle Trompia',
-    'provincia-di-sondrio': 'Provincia di Sondrio',
-    'valtellina': 'Valtellina',
-    'alta-valtellina': 'Alta Valtellina',
-    'media-valtellina': 'Media Valtellina',
-    'sondrio-ed-hinterland': 'Sondrio ed Hinterland',
-    'salute': 'Salute',
-    'tecnologia': 'Tecnologia',
-    'wine': 'Wine',
-}
+# Unica fonte delle categorie WordPress usate da Postie.
+# I nomi devono essere IDENTICI a quelli del sito (Articoli > Categorie),
+# perché Postie abbina il testo tra parentesi quadre nell'oggetto della mail.
+# Le caselle dell'anteprima vengono generate da qui: per aggiungere o
+# correggere una categoria basta modificare questo elenco.
+CATEGORY_GROUPS = [
+    {'title': '🌍 Nazionali', 'column': 1, 'items': [
+        ('nazionali-ed-internazionali', 'Nazionali ed Internazionali'),
+        ('notizie-nazionali', 'Notizie Nazionali'),
+        ('notizie-internazionali', 'Notizie Internazionali'),
+    ]},
+    {'title': '🟢 Bergamo', 'column': 1, 'items': [
+        ('provincia-di-bergamo', 'Provincia di Bergamo'),
+        ('bergamo-ed-hinterland', 'Bergamo ed hinterland'),
+        ('valseriana', 'Valle Seriana'),
+        ('val-gandino', 'Val Gandino'),
+        ('valbrembana', 'Valle Brembana'),
+        ('valleimagna', 'Valle Imagna'),
+        ('valcavallina', 'Valle Cavallina'),
+    ]},
+    {'title': '🟣 Sondrio', 'column': 1, 'items': [
+        ('provincia-di-sondrio', 'Provincia di Sondrio'),
+        ('valtellina', 'Valtellina'),
+        ('alta-valtellina', 'Alta Valtellina'),
+        ('media-valtellina', 'Media Valtellina'),
+        ('sondrio-ed-hinterland', 'Sondrio ed Hinterland'),
+    ]},
+    {'title': '🔵 Brescia', 'column': 2, 'items': [
+        ('provincia-di-brescia', 'Provincia di Brescia'),
+        ('brescia-ed-hinterland', 'Brescia ed hinterland'),
+        ('vallecamonica', 'Valle Camonica'),
+        ('sebino', "Lago d'Iseo"),
+        ('franciacorta-notizie', 'Franciacorta'),
+        ('valle-trompia', 'Valle Trompia'),
+    ]},
+    {'title': '🟡 Tematiche', 'column': 2, 'items': [
+        ('salute', 'Salute'),
+        ('tecnologia', 'Tecnologia'),
+        ('wine', 'Wine'),
+    ]},
+]
+
+CATEGORY_NAMES = {slug: name for group in CATEGORY_GROUPS for slug, name in group['items']}
+
+
+@app.context_processor
+def inject_category_groups():
+    return {'category_groups': CATEGORY_GROUPS}
 
 
 @app.context_processor
@@ -261,16 +284,21 @@ def read_confirmation_log(limit=300):
 def build_postie_subject(title, selected_categories):
     category_names = []
     accepted_slugs = []
+    unknown_slugs = []
     seen = set()
     for category_slug in selected_categories:
         category_slug = str(category_slug or '').strip()
+        if not category_slug or category_slug in seen:
+            continue
+        seen.add(category_slug)
         category_name = CATEGORY_NAMES.get(category_slug)
-        if category_name and category_slug not in seen:
+        if category_name:
             category_names.append(category_name)
             accepted_slugs.append(category_slug)
-            seen.add(category_slug)
+        else:
+            unknown_slugs.append(category_slug)
     prefix = ' '.join(f'[{category_name}]' for category_name in category_names)
-    return f'{prefix} {title}'.strip(), accepted_slugs
+    return f'{prefix} {title}'.strip(), accepted_slugs, unknown_slugs
 
 
 def patched_index():
@@ -384,7 +412,12 @@ def patched_send_preview_route(index):
         else:
             image_filename = request.form.get('image_filename', '').strip()
 
-        postie_subject, accepted_categories = build_postie_subject(title, selected_categories)
+        postie_subject, accepted_categories, unknown_categories = build_postie_subject(title, selected_categories)
+        if unknown_categories:
+            # Meglio fermarsi che pubblicare l'articolo nella categoria sbagliata.
+            flash('Invio annullato: categorie non riconosciute (' + ', '.join(unknown_categories) + '). Ricarica l’anteprima e riseleziona le categorie.', 'warning')
+            base.log(f'Invio annullato per categorie non riconosciute: {unknown_categories}; titolo: {title}')
+            return redirect(url_for('index'))
         additional_images = [name for name in additional_images if name != image_filename and (base.ATTACHMENTS_DIR / name).exists()]
         base.send_result_email(postie_subject, html_article, image_filename, cfg, additional_images)
 

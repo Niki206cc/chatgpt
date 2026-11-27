@@ -17,7 +17,6 @@ RANDOM_IMAGE_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.webp')
 RANDOM_IMAGE_HISTORY_FILE = cp.base.DATA_DIR / 'random_image_history.json'
 RANDOM_IMAGE_HISTORY_LIMIT = 30
 
-cp.CATEGORY_NAMES['valseriana'] = 'Valle Seriana'
 cp.APP_VERSION = RUNTIME_APP_VERSION
 
 
