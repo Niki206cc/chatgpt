@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div class="bar">
+    <h2>📚 Archivio conferme inviate</h2>
+    <a class="btn primary" href="{{ url_for('confirmations_csv_route', q=q, mese=month, esito=status) }}">⬇️ Scarica CSV</a>
+  </div>
+  <div class="stats">
+    <span class="stat">✉️ {{ total }} conferme</span>
+    {% if first %}<span class="stat">📅 dal {{ first }} al {{ last }}</span>{% endif %}
+    <span class="stat">⚠️ {{ errors }} errori</span>
+  </div>
+
+  <form method="get" class="arch-filters">
+    <input type="search" name="q" value="{{ q }}" placeholder="Cerca mittente o titolo…" aria-label="Cerca">
+    <select name="mese" aria-label="Mese">
+      <option value="">Tutti i mesi</option>
+      {% for key, label, n in months %}<option value="{{ key }}" {% if key == month %}selected{% endif %}>{{ label }} ({{ n }})</option>{% endfor %}
+    </select>
+    <select name="esito" aria-label="Esito">
+      <option value="">Tutti gli esiti</option>
+      <option value="ok" {% if status == 'ok' %}selected{% endif %}>Solo inviate</option>
+      <option value="errori" {% if status == 'errori' %}selected{% endif %}>Solo errori</option>
+    </select>
+    <button class="btn primary" type="submit">🔎 Filtra</button>
+    {% if q or month or status %}<a class="btn" href="{{ url_for('confirmations_archive_route') }}">✕ Azzera</a>{% endif %}
+  </form>
+
+  <p class="muted">{{ found }} risultati{% if pages > 1 %} · pagina {{ page }} di {{ pages }}{% endif %}{% if found %} · CSV con i filtri attuali{% endif %}</p>
+
+  <div class="arch-list">
+    {% for r in rows %}
+    <article class="arch-item {% if not r.ok %}is-error{% endif %}">
+      <div class="arch-when"><strong>{{ r.date }}</strong><span>{{ r.time }}</span></div>
+      <div class="arch-body">
+        <div class="arch-title">{{ r.title or '(senza titolo)' }}</div>
+        <div class="arch-meta">{% if r.ok %}✅{% else %}⚠️{% endif %} {{ r.email or '—' }}</div>
+        {% if r.error %}<div class="arch-error">{{ r.error }}</div>{% endif %}
+      </div>
+    </article>
+    {% else %}
+    <p class="muted">Nessuna conferma trovata.</p>
+    {% endfor %}
+  </div>
+
+  {% if pages > 1 %}
+  <nav class="arch-pages">
+    {% if page > 1 %}<a class="btn" href="{{ url_for('confirmations_archive_route', q=q, mese=month, esito=status, pagina=page-1) }}">← Più recenti</a>{% else %}<span></span>{% endif %}
+    <span class="muted">{{ page }} / {{ pages }}</span>
+    {% if page < pages %}<a class="btn" href="{{ url_for('confirmations_archive_route', q=q, mese=month, esito=status, pagina=page+1) }}">Più vecchie →</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

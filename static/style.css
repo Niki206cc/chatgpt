@@ -180,3 +180,24 @@ label.thumb:has(input:checked){border-color:var(--primary);box-shadow:0 0 0 2px 
 .mail-meta-mobile{display:none}
 .log-box pre,#ollama-dialog{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
 td.mail-date,td.mail-size,th:nth-child(4),th:nth-child(5){white-space:nowrap}
+/* Archivio conferme */
+.arch-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto auto;gap:10px;align-items:end;margin:6px 0 10px}
+.arch-filters input,.arch-filters select{margin-top:0}
+.arch-list{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+.arch-item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 4px;border-bottom:1px solid var(--border)}
+.arch-item.is-error{background:var(--danger-soft)}
+.arch-when{display:flex;flex-direction:column;font-size:14px;color:var(--muted)}
+.arch-when strong{color:var(--dark)}
+.arch-title{font-weight:600;line-height:1.35}
+.arch-meta{font-size:14px;color:var(--muted);margin-top:2px;word-break:break-all}
+.arch-error{font-size:13px;color:var(--danger);margin-top:4px}
+.arch-pages{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.conf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+@media (max-width:700px){
+  .arch-filters{grid-template-columns:1fr 1fr}
+  .arch-filters input[type=search]{grid-column:1 / -1}
+  .arch-filters .btn{width:100%;grid-column:1 / -1}
+  .arch-item{grid-template-columns:1fr;gap:4px}
+  .arch-when{flex-direction:row;gap:8px}
+  .conf-actions .btn{flex:1 1 auto}
+}
