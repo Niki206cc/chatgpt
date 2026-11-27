@@ -465,19 +465,6 @@ def patched_send_preview_route(index):
     return redirect(url_for('index'))
 
 
-def clear_confirmation_logs_route():
-    from flask import flash, redirect, url_for
-    try:
-        if CONFIRMATION_LOG_FILE.exists():
-            CONFIRMATION_LOG_FILE.unlink()
-        flash('Storico conferme svuotato.', 'success')
-    except Exception as exc:
-        base.log_exception('Errore pulizia storico conferme', exc)
-        flash(f'Errore pulizia storico conferme: {type(exc).__name__}: {exc}', 'danger')
-    return redirect(url_for('index'))
-
-
 app.view_functions['index'] = patched_index
 app.view_functions['generate_route'] = patched_generate_route
 app.view_functions['send_preview_route'] = patched_send_preview_route
-app.add_url_rule('/clear-confirmation-logs', endpoint='clear_confirmation_logs_route', view_func=clear_confirmation_logs_route, methods=['POST'])

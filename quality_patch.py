@@ -294,7 +294,7 @@ def generate_route_with_quality(index):
     finally: cp.base.generate_article = original_generator
 
 app.view_functions['generate_route'] = generate_route_with_quality
-RUNTIME_APP_VERSION = '2.6.1'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
+RUNTIME_APP_VERSION = '2.6.2'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
 
 @app.context_processor
 def inject_quality_patch_version(): return {'app_version': RUNTIME_APP_VERSION}
@@ -350,5 +350,8 @@ cp.CHANGELOG.insert(0, {'version':'2.6.1','date':'27 novembre 2026','changes':[
     'Conferme inviate: pulsanti “Archivio totale” e “Scarica CSV”.',
     'Archivio con tutte le conferme dalla più recente, ricerca per mittente o titolo, filtro per mese ed esito, 100 per pagina.',
     'CSV pronto per Excel (separatore punto e virgola, accenti corretti), con i filtri attivi.',
+]})
+cp.CHANGELOG.insert(0, {'version':'2.6.2','date':'27 novembre 2026','changes':[
+    'Tolto il pulsante “Svuota storico conferme”: l’archivio delle conferme non può più essere cancellato dalla dashboard.',
 ]})
 import archive_patch  # noqa: E402,F401  archivio conferme
