@@ -167,17 +167,23 @@ label.thumb:has(input:checked){border-color:var(--primary);box-shadow:0 0 0 2px 
   .sortbar .sort-btn.active{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
   table.mail-table thead{display:none}
   table.mail-table,table.mail-table tbody{display:block}
-  table.mail-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"check subject open" "check meta open";column-gap:10px;row-gap:2px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--border)}
+  table.mail-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:start;padding:12px 4px;border-bottom:1px solid var(--border)}
   table.mail-table td{border:0;padding:0}
-  table.mail-table td.mail-check{grid-area:check}
-  table.mail-table td.mail-subject{grid-area:subject;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  table.mail-table td.mail-sender{grid-area:meta;font-size:13px;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  table.mail-table td.mail-date,table.mail-table td.mail-size{display:none}
-  table.mail-table td.mail-open{grid-area:open}
+  table.mail-table td.mail-check{padding-top:2px}
+  table.mail-table td.mail-subject{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+  table.mail-table td.mail-sender,table.mail-table td.mail-date,table.mail-table td.mail-size,table.mail-table td.mail-attach{display:none}
+  table.mail-table td.mail-open{align-self:center}
   table.mail-table tr.empty{display:block;padding:16px 4px;color:var(--muted)}
-  table.mail-table .mail-meta-mobile{display:inline}
+  table.mail-table .mail-meta-mobile{display:flex}
 }
-.mail-meta-mobile{display:none}
+.mail-meta-mobile{display:none;flex-direction:column;gap:3px;margin-top:5px;font-size:13px;font-weight:400;color:var(--muted)}
+.mm-sender{overflow-wrap:anywhere}
+.mm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;margin-right:4px}
+.chip-img{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.chip-doc{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.chip-none{background:#f1f5f9;color:var(--muted);border:1px solid var(--border);font-weight:500}
+td.mail-attach{white-space:nowrap}
 .log-box pre,#ollama-dialog{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
 td.mail-date,td.mail-size,th:nth-child(4),th:nth-child(5){white-space:nowrap}
 /* Archivio conferme */
@@ -201,3 +207,5 @@ td.mail-date,td.mail-size,th:nth-child(4),th:nth-child(5){white-space:nowrap}
   .arch-when{flex-direction:row;gap:8px}
   .conf-actions .btn{flex:1 1 auto}
 }
+td.mail-subject{min-width:280px;width:38%}
+@media (max-width:700px){table.mail-table td.mail-subject{min-width:0;width:auto}}

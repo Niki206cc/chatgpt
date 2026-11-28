@@ -294,7 +294,7 @@ def generate_route_with_quality(index):
     finally: cp.base.generate_article = original_generator
 
 app.view_functions['generate_route'] = generate_route_with_quality
-RUNTIME_APP_VERSION = '2.6.2'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
+RUNTIME_APP_VERSION = '2.6.3'; cp.APP_VERSION = RUNTIME_APP_VERSION; op.RUNTIME_APP_VERSION = RUNTIME_APP_VERSION
 
 @app.context_processor
 def inject_quality_patch_version(): return {'app_version': RUNTIME_APP_VERSION}
@@ -354,4 +354,9 @@ cp.CHANGELOG.insert(0, {'version':'2.6.1','date':'27 novembre 2026','changes':[
 cp.CHANGELOG.insert(0, {'version':'2.6.2','date':'27 novembre 2026','changes':[
     'Tolto il pulsante “Svuota storico conferme”: l’archivio delle conferme non può più essere cancellato dalla dashboard.',
 ]})
+cp.CHANGELOG.insert(0, {'version':'2.6.3','date':'28 novembre 2026','changes':[
+    'Elenco mail su telefono: oggetto completo, mittente, data e dimensione sempre visibili.',
+    'Elenco mail: per ogni mail si vede quante foto e quanti allegati contiene (letto dalla struttura della mail, senza scaricarla).',
+]})
 import archive_patch  # noqa: E402,F401  archivio conferme
+import mailinfo_patch  # noqa: E402,F401  allegati nell'elenco mail

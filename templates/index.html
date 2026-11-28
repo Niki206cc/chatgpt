@@ -10,15 +10,23 @@
       <button type="button" class="sort-btn" data-sort="size">Dimensione</button>
     </div>
     <div class="table-wrap">
-    <table id="mails-table" class="sortable-table mail-table"><thead><tr><th></th><th><button type="button" class="sort-btn" data-sort="subject">Oggetto</button></th><th><button type="button" class="sort-btn" data-sort="sender">Mittente</button></th><th>Data</th><th><button type="button" class="sort-btn" data-sort="size">Dimensione</button></th><th></th></tr></thead><tbody>
+    <table id="mails-table" class="sortable-table mail-table"><thead><tr><th></th><th><button type="button" class="sort-btn" data-sort="subject">Oggetto</button></th><th><button type="button" class="sort-btn" data-sort="sender">Mittente</button></th><th>Data</th><th><button type="button" class="sort-btn" data-sort="size">Dimensione</button></th><th>Allegati</th><th></th></tr></thead><tbody>
     {% for mail in mails %}<tr class="{% if mail.unread %}unread{% endif %}" data-subject="{{ mail.subject|lower }}" data-sender="{{ mail.sender|lower }}" data-size="{{ mail.size_bytes }}">
       <td class="mail-check"><input class="mail-checkbox" type="checkbox" name="mail_indexes" value="{{ mail.i }}" aria-label="Seleziona mail"></td>
-      <td class="mail-subject"><a href="{{ url_for('view_mail', index=mail.i) }}">{% if mail.unread %}<span class="unread-dot" title="Non letta"></span>{% endif %}{{ mail.subject }}</a></td>
-      <td class="mail-sender">{{ mail.sender }}<span class="mail-meta-mobile"> · {{ mail.date }} · {{ mail.size }}</span></td>
+      <td class="mail-subject">
+        <a href="{{ url_for('view_mail', index=mail.i) }}">{% if mail.unread %}<span class="unread-dot" title="Non letta"></span>{% endif %}{{ mail.subject }}</a>
+        <div class="mail-meta-mobile">
+          <span class="mm-sender">👤 {{ mail.sender_name or mail.sender }}</span>
+          <span class="mm-info">🕒 {{ mail.date }} · 💾 {{ mail.size }}</span>
+          {% if mail.images or mail.docs %}<span class="mm-chips">{% if mail.images %}<span class="chip chip-img">🖼️ {{ mail.images }} {{ 'foto' }}</span>{% endif %}{% if mail.docs %}<span class="chip chip-doc">📎 {{ mail.docs }} {{ 'allegato' if mail.docs == 1 else 'allegati' }}</span>{% endif %}</span>{% elif mail.attach_known %}<span class="mm-chips"><span class="chip chip-none">nessun allegato</span></span>{% endif %}
+        </div>
+      </td>
+      <td class="mail-sender">{{ mail.sender }}</td>
       <td class="mail-date">{{ mail.date }}</td>
       <td class="mail-size">{{ mail.size }}</td>
+      <td class="mail-attach" title="{{ mail.attach_names }}">{% if mail.images %}<span class="chip chip-img">🖼️ {{ mail.images }}</span>{% endif %}{% if mail.docs %}<span class="chip chip-doc">📎 {{ mail.docs }}</span>{% endif %}{% if mail.attach_known and not mail.images and not mail.docs %}<span class="muted">—</span>{% endif %}</td>
       <td class="mail-open"><a class="btn small icon-btn" href="{{ url_for('view_mail', index=mail.i) }}" title="Apri mail" aria-label="Apri mail">📂</a></td>
-    </tr>{% else %}<tr class="empty"><td colspan="6">Premi “Carica mail” per leggere la casella.</td></tr>{% endfor %}
+    </tr>{% else %}<tr class="empty"><td colspan="7">Premi “Carica mail” per leggere la casella.</td></tr>{% endfor %}
     </tbody></table>
     </div>
     {% if mails %}<div class="table-actions bottom-actions"><label class="check all-check"><input type="checkbox" id="select-all-mails-bottom"> Seleziona tutte</label><button class="btn danger icon-btn" type="submit" title="Cancella mail selezionate" aria-label="Cancella mail selezionate">🗑️</button></div>{% endif %}
